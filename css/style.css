@@ -73,7 +73,7 @@ main {
 .box-label { font-size: .65rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
 .box.num span:last-child { font-size: 1.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 
-.well { position: relative; border: 2px solid var(--border); border-radius: 6px; line-height: 0; }
+.well { position: relative; border: 2px dashed var(--border); border-radius: 6px; line-height: 0; }
 #board { display: block; border-radius: 4px; touch-action: none; }
 
 .overlay {

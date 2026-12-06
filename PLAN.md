@@ -17,7 +17,7 @@ und ohne Fremdbibliotheken, Supabase als Backend (nur über RPC-Funktionen), Deu
 
 ## Regeln
 - **Solo**: Feld 20×20, eine Maus. Jede Maus +1 Länge und 10 × Level Punkte; alle 5 Mäuse ein Level,
-  das Tempo steigt (140 ms → 70 ms je Schritt). Wand oder eigener Körper = Ende.
+  das Tempo steigt (140 ms → 70 ms je Schritt). Eigener Körper = Ende.
 - **Mehrspieler**: Feldgröße nach Spielerzahl:
 
   | Spieler | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
@@ -29,7 +29,8 @@ und ohne Fremdbibliotheken, Supabase als Backend (nur über RPC-Funktionen), Deu
 - Mäuse: Anfangs eine; **alle 15 s eine Maus mehr gleichzeitig, höchstens so viele wie Spieler**.
   Mäuse huschen gelegentlich ein Feld weiter. Jede Maus +2 Länge.
 - Tempo: 120 ms je Schritt, alle 20 s 5 ms schneller (min. 85 ms) – damit Runden enden.
-- Ausscheiden: Wand, eigener oder fremder Körper, Kopf an Kopf (beide). Der Körper verschwindet.
+- **Offene Ränder** (seit v2): Wer hinausfährt, kommt auf der gegenüberliegenden Seite wieder herein.
+- Ausscheiden: eigener oder fremder Körper, Kopf an Kopf (beide). Der Körper verschwindet.
 - Platz: Wer zuletzt übrig ist, gewinnt; bei gleichzeitigem Ausscheiden entscheidet die Länge.
 
 ## Mehrspieler-Ablauf
@@ -45,7 +46,8 @@ und ohne Fremdbibliotheken, Supabase als Backend (nur über RPC-Funktionen), Deu
 ### Phase 1 – Spiel und Mehrspieler ✅ (Logik und Darstellung lokal getestet)
 - Solo, Bestenliste Solo/Mehrspieler, Mehrspieler-Räume, Revanche, Zuschauer, eigene Töne
 - Bot-Simulation 1–8 Spieler: Stand beim Zuschauer stimmt nach jedem Schritt mit dem Gastgeber überein
-- ⬜ `supabase/schema.sql` in Supabase ausführen und Bestenliste testen
+- ✅ `supabase/schema.sql` in Supabase ausgeführt
+- ⬜ Bestenliste im Browser testen
 - ⬜ Mehrspieler mit mehreren echten Geräten testen (Verzögerung, Abbrüche)
 
 ### Phase 2 – Feinschliff

@@ -1,6 +1,6 @@
 // Oberfläche: verbindet Spiel, Zeichnen, Eingabe, Bestenliste und Mehrspieler.
 (() => {
-  const APP_VERSION = 1; // bei jeder Veröffentlichung erhöhen (auch ?v= in index.html)
+  const APP_VERSION = 2; // bei jeder Veröffentlichung erhöhen (auch ?v= in index.html)
   const LANG_KEY = 'snek.lang';
   const GUEST_NAME_KEY = 'snek.guestName';
   const LOCAL_KEY = 'snek.local';       // + .<spieler|guest>: { best, games, vsWins }

@@ -10,6 +10,13 @@ const MAX_SNAKES = 8;
 const FIELD_SIZES = [null, [20, 20], [30, 22], [34, 24], [38, 27], [42, 30], [44, 32], [46, 34], [48, 36]];
 const fieldSize = n => FIELD_SIZES[Math.max(1, Math.min(MAX_SNAKES, n | 0))];
 
+// Die Ränder sind offen: wer hinausfährt, kommt auf der anderen Seite wieder herein.
+const wrap = (v, n) => ((v % n) + n) % n;
+/** Kürzester Abstand auf dem „Donut“-Feld in einer Achse. */
+const wrapDist = (a, b, n) => { const d = Math.abs(a - b); return Math.min(d, n - d); };
+/** Schritt zwischen zwei benachbarten Zellen (-1, 0, 1), auch über den Rand hinweg. */
+const wrapStep = (d, n) => (d > 1 ? d - n : d < -1 ? d + n : d);
+
 const RULES = {
   solo: { startMs: 140, minMs: 70, msPerLevel: 10, grow: 1 },
   multi: { startMs: 120, minMs: 85, msPerStep: 5, speedEveryMs: 20000, grow: 2 },
@@ -152,22 +159,21 @@ class Game {
     // 2. Neue Köpfe; Schwänze rücken nach (außer beim Wachsen)
     const moves = alive.map(s => {
       const [dx, dy] = DIRS[s.dir];
-      return { s, x: s.body[0][0] + dx, y: s.body[0][1] + dy };
+      return { s, x: wrap(s.body[0][0] + dx, w), y: wrap(s.body[0][1] + dy, h) };
     });
     for (const m of moves) {
       if (m.s.grow > 0) m.s.grow--;
       else m.s.body.pop();
     }
 
-    // 3. Zusammenstöße: Wand, Körper (eigener und fremder), Kopf an Kopf
+    // 3. Zusammenstöße: Körper (eigener und fremder), Kopf an Kopf – Wände gibt es nicht
     const occ = new Uint8Array(w * h);
     for (const s of alive) for (const [x, y] of s.body) occ[y * w + x] = 1;
     const heads = new Map();
     for (const m of moves) {
-      if (m.x >= 0 && m.y >= 0 && m.x < w && m.y < h) heads.set(m.y * w + m.x, (heads.get(m.y * w + m.x) || 0) + 1);
+      heads.set(m.y * w + m.x, (heads.get(m.y * w + m.x) || 0) + 1);
     }
-    const dead = moves.filter(m => m.x < 0 || m.y < 0 || m.x >= w || m.y >= h
-      || occ[m.y * w + m.x] || heads.get(m.y * w + m.x) > 1);
+    const dead = moves.filter(m => occ[m.y * w + m.x] || heads.get(m.y * w + m.x) > 1);
     for (const m of dead) this.die(m.s);
     for (const m of moves) if (m.s.alive) m.s.body.unshift([m.x, m.y]);
 
@@ -228,7 +234,8 @@ class Game {
     if (this.mice.length >= target) return;
     const g = this.blockedGrid();
     const heads = this.snakes.filter(s => s.alive).map(s => s.body[0]);
-    const farEnough = (x, y) => heads.every(([hx, hy]) => Math.abs(hx - x) + Math.abs(hy - y) >= RULES.spawnDistance);
+    const farEnough = (x, y) => heads.every(([hx, hy]) =>
+      wrapDist(hx, x, this.w) + wrapDist(hy, y, this.h) >= RULES.spawnDistance);
     while (this.mice.length < target) {
       let spot = null;
       for (let tries = 0; tries < 200 && !spot; tries++) {
@@ -266,7 +273,8 @@ class Game {
     const snakes = this.snakes.map(s => {
       let chain = '';
       for (let i = 1; i < s.body.length; i++) {
-        const dx = s.body[i][0] - s.body[i - 1][0], dy = s.body[i][1] - s.body[i - 1][1];
+        const dx = wrapStep(s.body[i][0] - s.body[i - 1][0], this.w);
+        const dy = wrapStep(s.body[i][1] - s.body[i - 1][1], this.h);
         chain += dx > 0 ? 'R' : dx < 0 ? 'L' : dy > 0 ? 'D' : 'U';
       }
       return `${s.body[0][0]},${s.body[0][1]},${chain},${s.eaten},${s.alive ? 1 : 0},${s.dir}`;
@@ -298,7 +306,7 @@ class Game {
           const d = DIRS[c];
           if (!d) break;
           const [px, py] = body[body.length - 1];
-          body.push([px + d[0], py + d[1]]);
+          body.push([wrap(px + d[0], w), wrap(py + d[1], h)]);
         }
         s.body = body;
         if (DIRS[dir]) s.dir = dir;

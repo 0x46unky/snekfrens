@@ -69,7 +69,16 @@ const Render = (() => {
       ctx.beginPath();
       ctx.moveTo(pts[0][0], pts[0][1]);
       if (pts.length === 1) ctx.lineTo(pts[0][0] + 0.01, pts[0][1]);
-      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1]);
+      for (let i = 1; i < pts.length; i++) {
+        const dx = body[i][0] - body[i - 1][0], dy = body[i][1] - body[i - 1][1];
+        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+          // über den Rand: bis hinter die Kante zeichnen und auf der anderen Seite neu ansetzen
+          const sx = -Math.sign(dx) * s, sy = -Math.sign(dy) * s;
+          ctx.lineTo(pts[i - 1][0] + sx, pts[i - 1][1] + sy);
+          ctx.moveTo(pts[i][0] - sx, pts[i][1] - sy);
+        }
+        ctx.lineTo(pts[i][0], pts[i][1]);
+      }
     };
     ctx.strokeStyle = color;
     ctx.lineWidth = s * 0.74;

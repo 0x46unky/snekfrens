@@ -1,6 +1,6 @@
 # Snekfrens
 
-Schlangenspiel im Browser: Mäuse fangen, wachsen, nicht anstoßen. Im Mehrspieler-Modus teilen sich
+Schlangenspiel im Browser: Mäuse fangen, wachsen, nicht anstoßen – die Ränder sind offen. Im Mehrspieler-Modus teilen sich
 2–8 Spieler ein Feld, das mit der Spielerzahl wächst. Deutsch/Englisch, gemeinsame Bestenliste,
 Spieler-Code wie bei Ratne und Blockfrens.
 
@@ -19,7 +19,8 @@ oder die Tasten unter dem Feld nutzen.
 
 ## Mehrspieler
 Raum erstellen → Code oder Link (`?raum=ABCD`) an Freunde schicken → Gastgeber startet.
-Wer gegen Wand, Körper oder Kopf stößt, scheidet aus – der Letzte gewinnt. Anfangs gibt es eine
+Die Ränder sind offen – wer hinausfährt, kommt gegenüber wieder herein. Wer gegen einen Körper
+oder Kopf stößt, scheidet aus – der Letzte gewinnt. Anfangs gibt es eine
 Maus, alle 15 Sekunden eine mehr (höchstens so viele wie Spieler); das Tempo steigt langsam.
 Der Browser des Gastgebers rechnet die Runde – verlässt er den Raum, wird sie abgebrochen.
 
