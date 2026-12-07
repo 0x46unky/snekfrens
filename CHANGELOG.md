@@ -5,6 +5,7 @@ und im Namen zugehöriger SQL-Dateien (`supabase/vN_….sql`).
 
 | Version | Neu | SQL-Update |
 |---|---|---|
+| **v5** | Tempo steigt sanfter: solo 7 ms je Level (statt 10), Mehrspieler 4 ms alle 20 s (statt 5) | – |
 | **v4** | Startgeschwindigkeit 20 % langsamer (solo 175 ms, Mehrspieler 150 ms je Schritt) | – |
 | **v3** | Mäuse als Mauskopf gezeichnet; Mäuse bleiben still an ihrem Platz | – |
 | **v2** | Ränder sind offen: Wer hinausfährt, kommt auf der gegenüberliegenden Seite wieder herein (solo und Mehrspieler) | – |
