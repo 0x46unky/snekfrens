@@ -5,6 +5,7 @@ und im Namen zugehöriger SQL-Dateien (`supabase/vN_….sql`).
 
 | Version | Neu | SQL-Update |
 |---|---|---|
+| **v4** | Startgeschwindigkeit 20 % langsamer (solo 175 ms, Mehrspieler 150 ms je Schritt) | – |
 | **v3** | Mäuse als Mauskopf gezeichnet; Mäuse bleiben still an ihrem Platz | – |
 | **v2** | Ränder sind offen: Wer hinausfährt, kommt auf der gegenüberliegenden Seite wieder herein (solo und Mehrspieler) | – |
 | **v1** | Solo-Spiel, Bestenliste Solo/Mehrspieler, Mehrspieler-Räume für 2–8 Spieler auf einem gemeinsamen Feld (Gastgeber rechnet), mitwachsendes Feld, mehr Mäuse mit der Zeit, Revanche, Zuschauer, eigene Töne | `schema.sql` (Grundlage) |

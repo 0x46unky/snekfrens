@@ -18,8 +18,8 @@ const wrapDist = (a, b, n) => { const d = Math.abs(a - b); return Math.min(d, n 
 const wrapStep = (d, n) => (d > 1 ? d - n : d < -1 ? d + n : d);
 
 const RULES = {
-  solo: { startMs: 140, minMs: 70, msPerLevel: 10, grow: 1 },
-  multi: { startMs: 120, minMs: 85, msPerStep: 5, speedEveryMs: 20000, grow: 2 },
+  solo: { startMs: 175, minMs: 70, msPerLevel: 10, grow: 1 },
+  multi: { startMs: 150, minMs: 85, msPerStep: 5, speedEveryMs: 20000, grow: 2 },
   miceEveryMs: 15000,   // Mehrspieler: alle 15 s eine Maus mehr gleichzeitig (bis Spielerzahl)
   spawnDistance: 3,     // neue Maus mindestens so weit von jedem Kopf entfernt
   startLength: 3,

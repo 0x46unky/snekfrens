@@ -17,7 +17,7 @@ und ohne Fremdbibliotheken, Supabase als Backend (nur über RPC-Funktionen), Deu
 
 ## Regeln
 - **Solo**: Feld 20×20, eine Maus. Jede Maus +1 Länge und 10 × Level Punkte; alle 5 Mäuse ein Level,
-  das Tempo steigt (140 ms → 70 ms je Schritt). Eigener Körper = Ende.
+  das Tempo steigt (175 ms → 70 ms je Schritt). Eigener Körper = Ende.
 - **Mehrspieler**: Feldgröße nach Spielerzahl:
 
   | Spieler | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
@@ -28,7 +28,7 @@ und ohne Fremdbibliotheken, Supabase als Backend (nur über RPC-Funktionen), Deu
 - Start auf einer Ellipse, alle im Uhrzeigersinn – niemand fährt frontal auf einen anderen zu.
 - Mäuse: Anfangs eine; **alle 15 s eine Maus mehr gleichzeitig, höchstens so viele wie Spieler**.
   Mäuse bleiben still an ihrem Platz (als Mauskopf gezeichnet). Jede Maus +2 Länge.
-- Tempo: 120 ms je Schritt, alle 20 s 5 ms schneller (min. 85 ms) – damit Runden enden.
+- Tempo: 150 ms je Schritt, alle 20 s 5 ms schneller (min. 85 ms) – damit Runden enden.
 - **Offene Ränder** (seit v2): Wer hinausfährt, kommt auf der gegenüberliegenden Seite wieder herein.
 - Ausscheiden: eigener oder fremder Körper, Kopf an Kopf (beide). Der Körper verschwindet.
 - Platz: Wer zuletzt übrig ist, gewinnt; bei gleichzeitigem Ausscheiden entscheidet die Länge.
