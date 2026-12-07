@@ -21,41 +21,52 @@ const Render = (() => {
     }
   }
 
+  /** Mauskopf von vorn: große runde Ohren, Gesicht, Augen, Nase, Schnurrhaare. */
   function mouse(ctx, m, s) {
-    const dir = m.f === 'R' ? 1 : -1;
-    const cx = m.x * s + s / 2, cy = m.y * s + s / 2 + s * 0.06;
-    // Schwanz
-    ctx.strokeStyle = '#e9a3b8';
-    ctx.lineWidth = Math.max(1, s * 0.07);
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(cx - dir * s * 0.28, cy + s * 0.05);
-    ctx.quadraticCurveTo(cx - dir * s * 0.55, cy + s * 0.05, cx - dir * s * 0.46, cy - s * 0.25);
-    ctx.stroke();
-    // Körper
+    const cx = m.x * s + s / 2, cy = m.y * s + s / 2 + s * 0.08;
+    const r = s * 0.3;
+    // Ohren
+    for (const side of [-1, 1]) {
+      const ex = cx + side * s * 0.26, ey = cy - s * 0.24;
+      ctx.fillStyle = '#d6cabc';
+      ctx.beginPath();
+      ctx.arc(ex, ey, s * 0.17, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#e9a3b8';
+      ctx.beginPath();
+      ctx.arc(ex, ey, s * 0.1, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Gesicht
     ctx.fillStyle = '#d6cabc';
     ctx.beginPath();
-    ctx.ellipse(cx - dir * s * 0.04, cy, s * 0.3, s * 0.21, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, cy, r, r * 0.9, 0, 0, Math.PI * 2);
     ctx.fill();
-    // Kopf und Ohren
-    const hx = cx + dir * s * 0.22, hy = cy - s * 0.04;
-    ctx.beginPath();
-    ctx.arc(hx, hy, s * 0.15, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#e9a3b8';
-    ctx.beginPath();
-    ctx.arc(hx - dir * s * 0.06, hy - s * 0.15, s * 0.08, 0, Math.PI * 2);
-    ctx.fill();
-    // Auge und Nase
-    if (s >= 10) {
-      ctx.fillStyle = '#1c1230';
+    // Augen
+    ctx.fillStyle = '#1c1230';
+    for (const side of [-1, 1]) {
       ctx.beginPath();
-      ctx.arc(hx + dir * s * 0.05, hy - s * 0.03, s * 0.035, 0, Math.PI * 2);
+      ctx.arc(cx + side * s * 0.11, cy - s * 0.05, Math.max(0.8, s * 0.045), 0, Math.PI * 2);
       ctx.fill();
-      ctx.fillStyle = '#e8577e';
+    }
+    // Nase
+    ctx.fillStyle = '#e8577e';
+    ctx.beginPath();
+    ctx.arc(cx, cy + s * 0.08, Math.max(0.8, s * 0.05), 0, Math.PI * 2);
+    ctx.fill();
+    // Schnurrhaare
+    if (s >= 14) {
+      ctx.strokeStyle = 'rgba(28,18,48,.55)';
+      ctx.lineWidth = Math.max(0.5, s * 0.025);
+      ctx.lineCap = 'round';
       ctx.beginPath();
-      ctx.arc(hx + dir * s * 0.15, hy + s * 0.02, s * 0.035, 0, Math.PI * 2);
-      ctx.fill();
+      for (const side of [-1, 1]) {
+        for (const dy of [-0.03, 0.04]) {
+          ctx.moveTo(cx + side * s * 0.08, cy + s * 0.09);
+          ctx.lineTo(cx + side * s * 0.4, cy + s * (0.09 + dy * 1.6));
+        }
+      }
+      ctx.stroke();
     }
   }
 

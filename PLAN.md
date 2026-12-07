@@ -27,7 +27,7 @@ und ohne Fremdbibliotheken, Supabase als Backend (nur über RPC-Funktionen), Deu
 
 - Start auf einer Ellipse, alle im Uhrzeigersinn – niemand fährt frontal auf einen anderen zu.
 - Mäuse: Anfangs eine; **alle 15 s eine Maus mehr gleichzeitig, höchstens so viele wie Spieler**.
-  Mäuse huschen gelegentlich ein Feld weiter. Jede Maus +2 Länge.
+  Mäuse bleiben still an ihrem Platz (als Mauskopf gezeichnet). Jede Maus +2 Länge.
 - Tempo: 120 ms je Schritt, alle 20 s 5 ms schneller (min. 85 ms) – damit Runden enden.
 - **Offene Ränder** (seit v2): Wer hinausfährt, kommt auf der gegenüberliegenden Seite wieder herein.
 - Ausscheiden: eigener oder fremder Körper, Kopf an Kopf (beide). Der Körper verschwindet.

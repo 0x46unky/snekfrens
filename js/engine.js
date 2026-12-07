@@ -21,8 +21,6 @@ const RULES = {
   solo: { startMs: 140, minMs: 70, msPerLevel: 10, grow: 1 },
   multi: { startMs: 120, minMs: 85, msPerStep: 5, speedEveryMs: 20000, grow: 2 },
   miceEveryMs: 15000,   // Mehrspieler: alle 15 s eine Maus mehr gleichzeitig (bis Spielerzahl)
-  miceMoveEvery: 3,     // Mäuse huschen alle 3 Schritte …
-  miceMoveChance: 0.4,  // … mit dieser Wahrscheinlichkeit ein Feld weiter
   spawnDistance: 3,     // neue Maus mindestens so weit von jedem Kopf entfernt
   startLength: 3,
 };
@@ -195,8 +193,7 @@ class Game {
       this.emit({ type: 'eat', id: s.id, x: m.x, y: m.y });
     }
 
-    // 5. Mäuse huschen herum, neue Mäuse erscheinen
-    if (this.tick % RULES.miceMoveEvery === 0) this.moveMice();
+    // 5. Neue Mäuse erscheinen (Mäuse bleiben an ihrem Platz)
     this.fillMice();
 
     this.checkEnd();
@@ -210,20 +207,6 @@ class Game {
     for (const s of this.snakes) if (s.alive) for (const [x, y] of s.body) g[y * this.w + x] = 1;
     for (const m of this.mice) g[m.y * this.w + m.x] = 1;
     return g;
-  }
-
-  moveMice() {
-    const g = this.blockedGrid();
-    for (const m of this.mice) {
-      if (this.rng() >= RULES.miceMoveChance) continue;
-      const d = 'UDLR'[Math.floor(this.rng() * 4)];
-      const x = m.x + DIRS[d][0], y = m.y + DIRS[d][1];
-      if (x < 0 || y < 0 || x >= this.w || y >= this.h || g[y * this.w + x]) continue;
-      g[m.y * this.w + m.x] = 0;
-      g[y * this.w + x] = 1;
-      m.x = x; m.y = y;
-      if (d === 'L' || d === 'R') m.f = d;
-    }
   }
 
   fillMice() {
